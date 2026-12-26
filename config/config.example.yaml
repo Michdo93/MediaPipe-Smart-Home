@@ -1,0 +1,18 @@
+# Vorlage: nach config/config.yaml kopieren und anpassen.
+# config/config.yaml steht in .gitignore – das Token gehört nicht ins Repository.
+kamera:
+  quelle: "0"            # 0 = erste Webcam, picam, rtsp://..., Videodatei
+  breite: 640
+  hoehe: 480
+  name: wohnzimmer
+
+openhab:
+  url: "http://openhab.local:8080"
+  token: ""              # API-Token (Main UI -> Profil -> API-Tokens) oder OPENHAB_TOKEN
+  min_abstand: 0.2       # Sekunden zwischen zwei Befehlen an dasselbe Item
+
+items:
+  privat: iMediaPipe_Privat
+  status: iMediaPipe_Status
+  bildrate: iMediaPipe_Bildrate
+  geste: iMediaPipe_Letzte_Geste

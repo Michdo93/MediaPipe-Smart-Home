@@ -1,0 +1,14 @@
+# Zonen für testdaten/vtest.avi (Kapitel 17)
+# Ecken als Anteil von Bildbreite und -höhe (0…1), im oder gegen den Uhrzeigersinn.
+# item: Number-Item, das die Personenzahl der Zone erhält.
+zonen:
+  eingang:
+    item: iMediaPipe_Zone_Eingang
+    ecken: [[0.781, 0.165], [1.000, 0.165], [1.000, 0.347], [0.781, 0.347]]
+  platz:
+    item: iMediaPipe_Zone_Platz
+    ecken: [[0.430, 0.382], [0.612, 0.321], [0.781, 0.347], [0.911, 0.434],
+            [1.000, 0.573], [1.000, 0.833], [0.729, 0.694], [0.430, 0.521]]
+  weg_west:
+    item: iMediaPipe_Zone_Weg
+    ecken: [[0.000, 0.347], [0.430, 0.373], [0.430, 0.521], [0.000, 0.417]]

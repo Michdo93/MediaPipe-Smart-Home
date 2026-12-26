@@ -1,0 +1,50 @@
+// ======================================================================
+// Szenen für die Kamera-Steuerung (Kapitel 21 und 24)
+//   Die Programme schalten nur iSzene_*; was eine Szene bedeutet, steht hier.
+// ======================================================================
+
+rule "Szene Lesen"
+when
+    Item iSzene_Lesen received command ON
+then
+    iMultimedia_Hue_Lampen_Schalter.sendCommand(ON)
+    iMultimedia_Hue_Lampen_Helligkeit.sendCommand(80)
+    iMultimedia_Hue_Lampen_Farbtemperatur.sendCommand(30)
+    iMultimedia_Samsung_TV_Power.sendCommand(OFF)
+    iSzene_Kinoabend.postUpdate(OFF)
+end
+
+rule "Szene Kinoabend"
+when
+    Item iSzene_Kinoabend received command ON
+then
+    iMultimedia_Hue_Lampen_Helligkeit.sendCommand(15)
+    iMultimedia_Samsung_TV_Power.sendCommand(ON)
+    iMultimedia_Somfy_Rollladen_Steuerung.sendCommand(DOWN)
+    iSzene_Lesen.postUpdate(OFF)
+end
+
+rule "Szene Gute Nacht"
+when
+    Item iSzene_Gute_Nacht received command ON
+then
+    gLichter.members.forEach[ l | l.sendCommand(OFF) ]
+    iMultimedia_Samsung_TV_Power.sendCommand(OFF)
+    iMultimedia_Sonos_Lautsprecher_Steuerung.sendCommand(PAUSE)
+    iSzene_Lesen.postUpdate(OFF)
+    iSzene_Kinoabend.postUpdate(OFF)
+end
+
+rule "Fitness: Ziel erreicht"
+when
+    Item iFitness_Kniebeugen changed
+then
+    if (!(iFitness_Kniebeugen.state instanceof Number)) return;
+    if (!(iFitness_Ziel.state instanceof Number)) return;
+    val ist = (iFitness_Kniebeugen.state as Number).intValue
+    val ziel = (iFitness_Ziel.state as Number).intValue
+    if (ist >= ziel && iFitness_Geschafft.state != ON) {
+        iFitness_Geschafft.sendCommand(ON)
+        logInfo("fitness", "Ziel erreicht: " + ist + " von " + ziel + " Kniebeugen")
+    }
+end

@@ -1,0 +1,37 @@
+// ======================================================================
+// Items für „Smart Home & MediaPipe“ (Kapitel 21)
+//   Die Kamera-Programme melden per REST, was sie sehen; openHAB
+//   schaltet daraufhin die (virtuellen) Geräte der übrigen Dateien.
+// ======================================================================
+
+Group gMediaPipe "Kamera-Erkennung" <camera>
+
+// Betrieb und Privatsphäre (Kapitel 23 und 30)
+Switch iMediaPipe_Privat "Privatsphäre: Kamera aus [%s]" <privacy> (gMediaPipe) ["Switch"]
+String iMediaPipe_Status "Status [%s]" <camera> (gMediaPipe)
+Number iMediaPipe_Bildrate "Bildrate [%.1f /s]" <camera> (gMediaPipe)
+
+// Hände und Gesten (Kapitel 22 und 24)
+String iMediaPipe_Letzte_Geste "Letzte Geste [%s]" <motion> (gMediaPipe)
+Number iMediaPipe_Finger "Finger [%d]" <motion> (gMediaPipe)
+
+// Personen und Haltung (Kapitel 16, 26, 27)
+Number iMediaPipe_Personen "Personen im Bild [%d]" <man_3> (gMediaPipe)
+Switch iMultimedia_Sofa_Belegt "Sofa belegt [%s]" <sofa> (gMultimedia) ["Presence"]
+String iMultimedia_Haltung "Haltung auf dem Sofa [%s]" <man_3> (gMultimedia)
+String iIoT_Schreibtisch_Haltung "Haltung am Schreibtisch [%s]" <man_3> (gIoT)
+Number iIoT_Schreibtisch_Krumm "Krumm seit [%d min]" <time> (gIoT)
+
+// Szenen (Kapitel 24)
+Switch iSzene_Kinoabend "Szene Kinoabend [%s]" <video>   ["Switch"]
+Switch iSzene_Lesen "Szene Lesen [%s]" <light>   ["Switch"]
+Switch iSzene_Gute_Nacht "Szene Gute Nacht [%s]" <moon>    ["Switch"]
+
+// Fitness (Kapitel 29)
+Group gFitness "Fitness" <sport>
+Number iFitness_Kniebeugen "Kniebeugen heute [%d]" <sport> (gFitness)
+Number iFitness_Ziel "Ziel [%d]" <sport> (gFitness)
+Switch iFitness_Geschafft "Ziel erreicht [%s]" <sport> (gFitness) ["Switch"]
+
+// Profile (Kapitel 28)
+String iMediaPipe_Person "Erkannte Person [%s]" <man_3> (gMediaPipe)

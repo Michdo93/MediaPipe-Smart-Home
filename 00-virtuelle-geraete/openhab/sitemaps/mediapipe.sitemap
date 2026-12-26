@@ -1,0 +1,36 @@
+sitemap mediapipe label="Smart Home & MediaPipe" {
+    Frame label="Kamera" {
+        Switch item=iMediaPipe_Privat
+        Text   item=iMediaPipe_Status
+        Text   item=iMediaPipe_Bildrate
+        Text   item=iMediaPipe_Letzte_Geste
+        Text   item=iMediaPipe_Finger
+        Text   item=iMediaPipe_Personen
+        Text   item=iMediaPipe_Person
+    }
+    Frame label="Multimedia-Raum" {
+        Switch  item=iMultimedia_Hue_Lampen_Schalter
+        Slider  item=iMultimedia_Hue_Lampen_Helligkeit
+        Default item=iMultimedia_Sonos_Lautsprecher_Steuerung
+        Slider  item=iMultimedia_Sonos_Lautsprecher_Lautstaerke
+        Switch  item=iMultimedia_Samsung_TV_Power
+        Text    item=iMultimedia_Sofa_Belegt
+        Text    item=iMultimedia_Haltung
+    }
+    Frame label="Schreibtisch" {
+        Text   item=iIoT_Schreibtisch_Haltung
+        Text   item=iIoT_Schreibtisch_Krumm
+        Switch item=iIoT_Hue_Lampen_Schalter
+        Colorpicker item=iIoT_Hue_Lampen_Farbe
+    }
+    Frame label="Szenen" {
+        Switch item=iSzene_Kinoabend
+        Switch item=iSzene_Lesen
+        Switch item=iSzene_Gute_Nacht
+    }
+    Frame label="Fitness" {
+        Text     item=iFitness_Kniebeugen
+        Setpoint item=iFitness_Ziel minValue=1 maxValue=100 step=1
+        Switch   item=iFitness_Geschafft
+    }
+}

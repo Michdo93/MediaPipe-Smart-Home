@@ -1,0 +1,4 @@
+// Eine Personenzahl je Kamera, die Gruppe bildet die Summe (Kapitel 19)
+Group:Number:SUM gMediaPipe_Personen "Personen im Haus [%d]" <man_3>
+Number iMediaPipe_Wohnzimmer_Personen "Wohnzimmer [%d]" <man_3> (gMediaPipe_Personen)
+Number iMediaPipe_Flur_Personen "Flur [%d]" <man_3> (gMediaPipe_Personen)

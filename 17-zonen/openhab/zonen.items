@@ -1,0 +1,5 @@
+// Personen je Zone der Kamera (Kapitel 17)
+Group:Number:SUM gMediaPipe_Zonen "Personen in allen Zonen [%d]" <man_3>
+Number iMediaPipe_Zone_Eingang "Zone Eingang [%d]" <man_3> (gMediaPipe_Zonen)
+Number iMediaPipe_Zone_Platz "Zone Platz [%d]" <man_3> (gMediaPipe_Zonen)
+Number iMediaPipe_Zone_Weg "Zone Weg [%d]" <man_3> (gMediaPipe_Zonen)

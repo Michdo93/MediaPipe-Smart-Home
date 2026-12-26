@@ -1,0 +1,12 @@
+# Gesten -> openHAB (Kapitel 22). Gestenname wie im k-NN-Modell aus Kapitel 10.
+bestaetigen: 3            # so viele Bilder in Folge muss eine Geste stehen
+gesten:
+  paper:                  # offene Hand: Licht an
+    item: iMultimedia_Hue_Lampen_Schalter
+    befehl: "ON"
+  rock:                   # Faust: Licht aus
+    item: iMultimedia_Hue_Lampen_Schalter
+    befehl: "OFF"
+  scissors:               # V-Zeichen: Kinoabend
+    item: iSzene_Kinoabend
+    befehl: "ON"

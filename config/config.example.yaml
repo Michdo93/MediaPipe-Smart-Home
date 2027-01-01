@@ -11,6 +11,11 @@ openhab:
   token: ""              # API-Token (Main UI -> Profil -> API-Tokens) oder OPENHAB_TOKEN
   min_abstand: 0.2       # Sekunden zwischen zwei Befehlen an dasselbe Item
 
+dienst:                  # nur für 30-dauerbetrieb/dienst.py
+  fps: 15                # höchstens so viele Bilder je Sekunde auswerten
+  neustart_s: 5          # nach einem Kameraausfall so lange warten
+  profil: 24-gestenschalter/wohnzimmer.yaml
+
 items:
   privat: iMediaPipe_Privat
   status: iMediaPipe_Status

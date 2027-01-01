@@ -48,3 +48,11 @@ then
         logInfo("fitness", "Ziel erreicht: " + ist + " von " + ziel + " Kniebeugen")
     }
 end
+
+rule "Fitness: neuer Tag"
+when
+    Time cron "0 0 0 * * ?"
+then
+    iFitness_Kniebeugen.postUpdate(0)
+    iFitness_Geschafft.postUpdate(OFF)
+end

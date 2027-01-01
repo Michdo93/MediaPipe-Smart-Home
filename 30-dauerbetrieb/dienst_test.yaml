@@ -1,0 +1,10 @@
+# Testkonfiguration für Kapitel 30: Video statt Kamera, kurze Neustartzeit.
+# Adresse und Token kommen aus OPENHAB_URL und OPENHAB_TOKEN.
+kamera:
+  quelle: testdaten/samples/gesture_video.mp4
+  breite: 0
+  hoehe: 0
+dienst:
+  fps: 25
+  neustart_s: 2
+  profil: 24-gestenschalter/wohnzimmer.yaml

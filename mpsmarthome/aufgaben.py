@@ -100,3 +100,11 @@ def maske(modus: str = "bild", rueckruf: Optional[Callable] = None) -> vision.Im
         base_options=_basis("maske"), running_mode=MODI[modus],
         output_confidence_masks=True, output_category_mask=False, **_live(modus, rueckruf))
     return vision.ImageSegmenter.create_from_options(o)
+
+
+def merkmale(modus: str = "bild") -> vision.ImageEmbedder:
+    """Image Embedder: ein Merkmalsvektor je Bild, zum Vergleichen (Kapitel 28)."""
+    o = vision.ImageEmbedderOptions(
+        base_options=_basis("merkmale"), running_mode=MODI[modus],
+        l2_normalize=True, quantize=False)
+    return vision.ImageEmbedder.create_from_options(o)

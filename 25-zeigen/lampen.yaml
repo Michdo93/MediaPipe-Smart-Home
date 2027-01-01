@@ -1,0 +1,12 @@
+# Lampen als Zonen im Kamerabild (Kapitel 25), Format wie in Kapitel 17.
+# Hier: Leuchten am Bildrand – Decke oben, Stehlampen links und rechts.
+zonen:
+  decke:
+    item: iMultimedia_Hue_Lampen_Schalter
+    ecken: [[0.00, 0.00], [1.00, 0.00], [1.00, 0.12], [0.00, 0.12]]
+  links:
+    item: iKueche_Hue_Lampen_Schalter
+    ecken: [[0.00, 0.12], [0.08, 0.12], [0.08, 0.80], [0.00, 0.80]]
+  rechts:
+    item: iIoT_Hue_Lampen_Schalter
+    ecken: [[0.92, 0.12], [1.00, 0.12], [1.00, 0.80], [0.92, 0.80]]

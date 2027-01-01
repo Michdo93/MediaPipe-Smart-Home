@@ -1,0 +1,5 @@
+# Leseplatz (Kapitel 26): Zone für die Hüftmitte einer sitzenden Person
+zonen:
+  sessel:
+    item: iSzene_Lesen
+    ecken: [[0.20, 0.45], [0.60, 0.45], [0.60, 0.85], [0.20, 0.85]]

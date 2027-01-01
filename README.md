@@ -42,6 +42,12 @@ openHAB-Konfiguration kopieren. Sie legen virtuelle Lampen, Multimedia-Geräte, 
 und die Items für die Kamera-Erkennung an (Kapitel 21). Die Kapitel 17 und 19 bringen
 eigene Items in ihrem Unterordner `openhab/` mit.
 
+Testbilder und -videos lädt `03-installation/testdaten_laden.sh`: Handfotos (rps),
+`vtest.avi` aus OpenCV und Fotos/Clips aus
+[google-ai-edge/mediapipe-samples](https://github.com/google-ai-edge/mediapipe-samples)
+(Apache 2.0). Weitere Testvideos erzeugen die Skripte `09-bewegte-gesten/testvideos_erzeugen.py`
+und `*/testvideo_*.sh`.
+
 ## Inhalt
 
 | Kapitel | Ordner | Inhalt |
@@ -52,7 +58,13 @@ eigene Items in ihrem Unterordner `openhab/` mit.
 | 6 | `06-haende/` | Hand Landmarker: Hände zeigen und auswerten |
 | 7 | `07-finger/` | Finger zählen über Gelenkwinkel |
 | 8 | `08-gesten/` | Gesture Recognizer mit den eingebauten Gesten |
+| 9 | `09-bewegte-gesten/` | Wischen, Kreis, Dreh-Dimmer, Testvideos |
 | 10 | `10-eigene-gesten/` | eigene Gesten: k-NN auf Landmarken, Model Maker |
+| 11 | `11-gesichter/` | Face Detector, Blickrichtung, Gesichter verpixeln |
+| 12 | `12-face-landmarker/` | Kopfhaltung, Blendshapes, Mimik im Video |
+| 13 | `13-pose/` | Pose Landmarker, Bild- und Weltkoordinaten, lite/full |
+| 14 | `14-haltungen/` | Haltungen erkennen und an openHAB melden |
+| 15 | `15-bewegungen/` | Wiederholungen zählen (Schritte) |
 | 16 | `16-personen/` | Personen zählen, Privatsphäre-Maske |
 | 17 | `17-zonen/` | Zonen im Bild, Personen je Zone, Region of Interest |
 | 18 | `18-entprellen/` | Bestätigung und Hysterese |
@@ -61,9 +73,19 @@ eigene Items in ihrem Unterordner `openhab/` mit.
 | 21 | `21-items/` | Items in openHAB prüfen |
 | 22 | `22-rest/` | Gesten per REST an openHAB senden, Profile |
 | 23 | `23-eventstream/` | Rückkanal über den Eventstream (Privatsphäre-Schalter) |
+| 24 | `24-gestenschalter/` | Projekt: Gestenschalter fürs Wohnzimmer |
+| 25 | `25-zeigen/` | Projekt: auf eine Lampe zeigen |
+| 26 | `26-leselicht/` | Projekt: Leselicht |
+| 27 | `27-ergonomie/` | Projekt: Ergonomie-Wächter am Schreibtisch |
+| 28 | `28-profile/` | Projekt: Profile für Bewohner |
+| 29 | `29-fitness/` | Projekt: Kniebeugen-Zähler mit Tagesziel |
+| 30 | `30-dauerbetrieb/` | Dienst mit systemd, Privatsphäre, Neustart |
+| A | `anhang-a-tiefenkameras/` | Landmarken mit Tiefenbildern verbinden |
+| B | `anhang-b-fehlersuche/` | Zeitstempel-Fehler im Laufmodus VIDEO |
 
 Gemeinsame Bausteine liegen im Paket `mpsmarthome/` (Quellen, Tasks, Zeichnen,
-Handformen, Entprellen, Zonen, REST-Anbindung, Konfiguration).
+Handformen, Bewegung, Körper, Haltung, Kopf, Zähler, Zeigen, Profile, Tiefe,
+Entprellen, Zonen, Schalter, REST-Anbindung, Konfiguration).
 
 Alle Programme zeigen mit `--help` ihre Optionen. Die meisten laufen ohne Kamera mit
 `--quelle testdaten/vtest.avi` oder einem Bilderordner wie `--quelle testdaten/rps/paper`.

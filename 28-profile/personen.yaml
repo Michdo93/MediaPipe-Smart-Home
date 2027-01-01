@@ -1,0 +1,11 @@
+# Was openHAB je Person einstellt (Kapitel 28). "unbekannt" = Gäste.
+grenze: 0.85          # Mindestähnlichkeit
+bestaetigen: 5        # so viele Bilder in Folge
+personen:
+  anna:
+    iMultimedia_Hue_Lampen_Helligkeit: 60
+    iMultimedia_Hue_Lampen_Farbtemperatur: 20
+  ben:
+    iMultimedia_Hue_Lampen_Helligkeit: 100
+    iMultimedia_Hue_Lampen_Farbtemperatur: 70
+  unbekannt: {}

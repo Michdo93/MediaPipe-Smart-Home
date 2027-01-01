@@ -1,0 +1,24 @@
+# systemd-Dienst für den Gestenschalter (Kapitel 30)
+#   sudo cp 30-dauerbetrieb/mediapipe-smarthome.service /etc/systemd/system/
+#   sudo systemctl daemon-reload
+#   sudo systemctl enable --now mediapipe-smarthome
+# Pfade und Benutzer an die eigene Installation anpassen.
+[Unit]
+Description=MediaPipe Smart Home – Gestenschalter
+After=network-online.target
+Wants=network-online.target
+# Bei Absturz höchstens 5 Neustarts in 5 Minuten, dann aufgeben
+StartLimitIntervalSec=300
+StartLimitBurst=5
+
+[Service]
+User=pi
+Group=video
+WorkingDirectory=/home/pi/MediaPipe-Smart-Home
+ExecStart=/home/pi/MediaPipe-Smart-Home/.venv/bin/python 30-dauerbetrieb/dienst.py
+Restart=always
+RestartSec=10
+Nice=5
+
+[Install]
+WantedBy=multi-user.target

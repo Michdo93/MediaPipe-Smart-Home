@@ -1,0 +1,17 @@
+# Gestenschalter fürs Wohnzimmer (Kapitel 24)
+# Handformen: Namen des Gesture Recognizer (Kapitel 8)
+handformen:
+  bestaetigen: 8          # Bilder in Folge (bei 25 Bildern/s ca. 0,3 s)
+  min_sicherheit: 0.6
+  Thumb_Up:     {item: iSzene_Kinoabend, befehl: "ON"}
+  Victory:      {item: iSzene_Lesen, befehl: "ON"}
+  ILoveYou:     {item: iSzene_Gute_Nacht, befehl: "ON"}
+  Closed_Fist:  {item: iMultimedia_Hue_Lampen_Schalter, befehl: "OFF"}
+# Bewegungen (Kapitel 9), nur mit offener Hand
+bewegungen:
+  rechts:    {item: iMultimedia_Samsung_TV_Kanal, schritt: 1}
+  links:     {item: iMultimedia_Samsung_TV_Kanal, schritt: -1}
+  hoch:      {item: iMultimedia_Samsung_TV_Lautstaerke, schritt: 5}
+  runter:    {item: iMultimedia_Samsung_TV_Lautstaerke, schritt: -5}
+  rechtsrum: {item: iMultimedia_Sonos_Lautsprecher_Steuerung, befehl: "NEXT"}
+  linksrum:  {item: iMultimedia_Sonos_Lautsprecher_Steuerung, befehl: "PREVIOUS"}

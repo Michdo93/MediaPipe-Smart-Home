@@ -44,3 +44,18 @@ class Hysterese:
         elif self.zustand and wert <= self.aus:
             self.zustand = False
         return self.zustand
+
+
+class Totband:
+    """Stufenlose Werte (Dimmer, Lautstärke): einen neuen Wert erst melden, wenn er
+    sich um mindestens `schritt` vom zuletzt gemeldeten unterscheidet (Kapitel 9)."""
+
+    def __init__(self, schritt: float):
+        self.schritt = schritt
+        self.gemeldet = None
+
+    def __call__(self, wert: float):
+        if self.gemeldet is None or abs(wert - self.gemeldet) >= self.schritt:
+            self.gemeldet = wert
+            return wert
+        return None

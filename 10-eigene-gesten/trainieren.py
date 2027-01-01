@@ -24,7 +24,8 @@ daten = gr.Dataset.from_folder(
 training, rest = daten.split(0.8)
 pruefung, test = rest.split(0.5)
 print(f"Bilder mit Hand: {daten.size}  Training {training.size}, "
-      f"Prüfung {pruefung.size}, Test {test.size}  Gesten: {daten.label_names}")
+      f"Prüfung {pruefung.size}, Test {test.size}")
+print(f"Gesten: {daten.label_names}")
 
 optionen = gr.GestureRecognizerOptions(
     hparams=gr.HParams(epochs=args.epochen, export_dir="output/modellbau", shuffle=True),

@@ -31,6 +31,9 @@ def mp_bild(bgr) -> mp.Image:
 
 
 def _basis(modell: str) -> mpt.BaseOptions:
+    """Name aus modelle.MODELLE oder direkt ein Pfad zu einer .task/.tflite-Datei."""
+    if modell.endswith((".task", ".tflite")):
+        return mpt.BaseOptions(model_asset_path=modell)
     return mpt.BaseOptions(model_asset_path=str(pfad(modell)))
 
 
